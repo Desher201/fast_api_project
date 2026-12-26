@@ -3,10 +3,9 @@ import random
 
 from fastapi import FastAPI, HTTPException, Query
 
-
 from pydantic import BaseModel, Field
 
-from typing import Literal
+from typing import Literal, Optional
 
 app = FastAPI()
 
@@ -105,7 +104,6 @@ users = [{"id": i,
           } for i in range(100)]
 
 
-
 @app.get("/user/{user_id}")
 async def get_user(user_id: int):
     try:
@@ -114,6 +112,7 @@ async def get_user(user_id: int):
                 return i
     except IndexError:
         raise HTTPException(status_code=404, detail="User not found")
+    raise HTTPException(status_code=404, detail="User not found")
 
 
 @app.get("/users")
@@ -148,15 +147,19 @@ async def calculate(a: int, b: int,
 class UserCrates(BaseModel):
     name: str
     surname: str
+    id: Optional[int] = None
 
 
 @app.post("/users", status_code=201)
 async def create_user(user: UserCrates):
-    user = user.model_dump()
-    user.update({"id": int(len(users))})
-    users.append(user)
-    return user
+    # user = user.model_dump()
+    # user.update({"id": int(len(users))})
+    # users.append(user)
+    # return user
 
+    user.id = len(users) if user.id is None else user.id
+    users.append(user.model_dump())
+    return user
 
 @app.put("/users/{user_id}", status_code=200)
 async def update_user(user_id: int, data: UserCrates):

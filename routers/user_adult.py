@@ -9,7 +9,7 @@ from fastapi import APIRouter, HTTPException, UploadFile
 import asyncio
 import aiosqlite
 from setting import Setting
-from models.user_adult import UserCreate
+from models.user_adult import UserCreate, UserUpdate
 
 setting = Setting()
 router = APIRouter(
@@ -17,6 +17,7 @@ router = APIRouter(
     tags=["user"],
 )
 db_path = setting.app.db
+
 
 @router.get("")
 async def get_user(limit: int = 5) -> list[dict]:
@@ -96,3 +97,27 @@ async def delete_user(username: str) -> dict:
                               WHERE username = ?""", (username,))
         await conn.commit()
         return {"status": "success"}
+
+
+# todo Добавить делет для ембедингов. Для етого ембедингам нужно добавить айди
+
+@router.patch("/{username}")
+async def update_user(username: str, user: UserUpdate) -> dict:
+    async with aiosqlite.connect(db_path) as conn:
+        user = user.model_dump(
+            exclude_none=True,
+            exclude_unset=True,
+        )
+        name = user.get("username", None)
+        role = user.get("role", None)
+        cursor = await conn.execute("""UPDATE users
+                                       SET username = COALESCE(?, username),
+                                           role     = COALESCE(?, role)
+                                       where username = ?""",
+
+                                    (name, role, username)
+                                    )
+        if cursor.rowcount == 0:
+            raise HTTPException(status_code=404, detail="User not found")
+        await conn.commit()
+    return {"status": "success"}

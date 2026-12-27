@@ -2,13 +2,13 @@ import asyncio
 import random
 import uuid
 from pathlib import Path
-
+from setting import Setting
 import aiosqlite
 import numpy as np
 import cv2
 
-
-DB_PATH = Path("../data/database_adult.db")
+setting = Setting()
+DB_PATH = setting.app.db
 
 USERS_COUNT = 20
 EMBEDDING_SIZE = 512

@@ -1,9 +1,10 @@
 import asyncio
 from pathlib import Path
-
+from setting import Setting
 import aiosqlite
 
-DB_PATH = Path("../data/database_adult.db")
+setting = Setting()
+DB_PATH = Path(setting.app.db)
 
 async def create_db():
     async with aiosqlite.connect(DB_PATH) as con:
@@ -20,6 +21,8 @@ async def create_db():
             "image BLOB NOT NULL,"
             "embedding BLOB NOT NULL,"
             "FOREIGN KEY (username) REFERENCES users(username)"
+            "ON DELETE CASCADE "
+            "ON UPDATE CASCADE "
             ")"
         )
         await con.commit()

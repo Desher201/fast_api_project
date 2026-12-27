@@ -4,10 +4,9 @@ from setting import Setting
 import aiosqlite
 
 setting = Setting()
-DB_PATH = Path(setting.app.db)
 
 async def create_db():
-    async with aiosqlite.connect(DB_PATH) as con:
+    async with aiosqlite.connect(setting.app.db) as con:
 
         await con.execute("CREATE TABLE IF NOT EXISTS users "
                     "(id TEXT NOT NULL,"

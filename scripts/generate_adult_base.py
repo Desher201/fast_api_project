@@ -8,7 +8,7 @@ import numpy as np
 import cv2
 
 setting = Setting()
-DB_PATH = setting.app.db
+
 
 USERS_COUNT = 20
 EMBEDDING_SIZE = 512
@@ -17,7 +17,7 @@ ROLES = ["admin", "user", "guest"]
 
 
 async def seed_db():
-    async with aiosqlite.connect(DB_PATH) as con:
+    async with aiosqlite.connect(setting.app.db) as con:
         await con.execute("PRAGMA foreign_keys = ON")
 
         for i in range(USERS_COUNT):

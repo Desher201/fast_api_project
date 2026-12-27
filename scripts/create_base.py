@@ -9,14 +9,14 @@ async def create_db():
     async with aiosqlite.connect(setting.app.sql_db_path) as con:
 
         await con.execute("CREATE TABLE IF NOT EXISTS users "
-                    "(id TEXT NOT NULL UNIQUE,"
+                    "(id TEXT PRIMARY KEY,"
                     " username TEXT NOT NULL UNIQUE,"
                     " role TEXT NOT NULL)"
                     )
 
         await con.execute(
             "CREATE TABLE IF NOT EXISTS embeddings ("
-            "id TEXT NOT NULL,"
+            "id TEXT PRIMARY KEY,"
             "image BLOB NOT NULL,"
             "embedding BLOB NOT NULL,"
             "FOREIGN KEY (id) REFERENCES users(id)"

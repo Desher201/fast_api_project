@@ -77,7 +77,7 @@ async def add_user_image(user_id: str, images: list[UploadFile]) -> dict:
 
     async with aiosqlite.connect(setting.app.sql_db_path) as conn:
         await conn.execute("""PRAGMA foreign_keys = ON""")
-        await conn.executemany("""INSERT INTO embeddings (id, embedding, image)
+        await conn.executemany("""INSERT INTO embeddings (user_id, embedding, image)
                                   VALUES (?, ?, ?) """,
                                saves)
         await conn.commit()

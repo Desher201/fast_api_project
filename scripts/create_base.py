@@ -16,10 +16,10 @@ async def create_db():
 
         await con.execute(
             "CREATE TABLE IF NOT EXISTS embeddings ("
-            "id TEXT PRIMARY KEY,"
+            "user_id TEXT NOT NULL ,"
             "image BLOB NOT NULL,"
             "embedding BLOB NOT NULL,"
-            "FOREIGN KEY (id) REFERENCES users(id)"
+            "FOREIGN KEY (user_id) REFERENCES users(id)"
             "ON DELETE CASCADE "
             "ON UPDATE CASCADE "
             ")"

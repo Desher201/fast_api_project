@@ -35,7 +35,7 @@ async def generate_db():
                 _, image_bytes = cv2.imencode(".jpg", image)
 
                 await con.execute("""
-                    INSERT INTO embeddings (id, image, embedding)
+                    INSERT INTO embeddings (user_id, image, embedding)
                     VALUES (?, ?, ?)
                 """, (
                     user_id,

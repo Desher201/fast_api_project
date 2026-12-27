@@ -6,8 +6,8 @@ BASE_DIR = Path(__file__).resolve().parent
 
 
 class App(BaseModel):
-    host: str = "0.0.0.0"
-    port: int = 8080
+    host: str
+    port: int
     sql_db_path: Path
 
 

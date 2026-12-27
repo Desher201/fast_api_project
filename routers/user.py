@@ -18,7 +18,6 @@ router = APIRouter(
 )
 
 
-
 @router.get("")
 async def get_user(limit: int = 5) -> list[dict]:
     async with aiosqlite.connect(setting.app.sql_db_path) as conn:
@@ -29,17 +28,17 @@ async def get_user(limit: int = 5) -> list[dict]:
         return users
 
 
-@router.get("/{username}")
-async def get_user(username: str) -> dict:
+@router.get("/{user_id}")
+async def get_user(user_id: str) -> dict:
     async with aiosqlite.connect(setting.app.sql_db_path) as conn:
         conn.row_factory = aiosqlite.Row
 
-        user = await conn.execute("SELECT * FROM users WHERE username = ?", (username,))
+        user = await conn.execute("SELECT * FROM users WHERE id = ?", (user_id,))
 
         user = await user.fetchone()
         if not user:
             raise HTTPException(status_code=404, detail="User not found")
-        return user[0]
+        return dict(user)
 
 
 @router.post("/users")
@@ -58,11 +57,12 @@ async def create_user(user: UserCreate) -> dict:
                                )
         except aiosqlite.IntegrityError:
             raise HTTPException(status_code=404, detail="User already exists")
+        await conn.commit()
         return {"id": user_id, "username": username, "role": role}
 
 
-@router.post("/users/{user_name}/img")
-async def add_user_image(user_name: str, images: list[UploadFile]) -> dict:
+@router.post("/users/{user_id}/img")
+async def add_user_image(user_id: str, images: list[UploadFile]) -> dict:
     saves = []
     for img in images:
         image_bytes = await img.read()
@@ -73,36 +73,19 @@ async def add_user_image(user_name: str, images: list[UploadFile]) -> dict:
             embedding, img = await asyncio.to_thread(return_image, img)
         except Exception as e:
             raise HTTPException(status_code=400, detail=str(e))
-        saves.append((user_name, embedding, img))
+        saves.append((user_id, embedding, img))
 
     async with aiosqlite.connect(setting.app.sql_db_path) as conn:
         await conn.execute("""PRAGMA foreign_keys = ON""")
-        await conn.executemany("""INSERT INTO embeddings (username, embedding, image)
+        await conn.executemany("""INSERT INTO embeddings (id, embedding, image)
                                   VALUES (?, ?, ?) """,
                                saves)
         await conn.commit()
         return {"status": "success"}
 
 
-@router.delete("/users/{username}")
-async def delete_user(username: str) -> dict:
-    async with aiosqlite.connect(setting.app.sql_db_path) as conn:
-        cursor = await conn.execute("""DELETE
-                                       FROM users
-                                       WHERE username = ?""", (username,))
-        if cursor.rowcount == 0:
-            raise HTTPException(status_code=404, detail="User not found")
-        await conn.execute("""DELETE
-                              FROM embeddings
-                              WHERE username = ?""", (username,))
-        await conn.commit()
-        return {"status": "success"}
-
-
-# todo Добавить делет для ембедингов. Для етого ембедингам нужно добавить айди
-
-@router.patch("/{username}")
-async def update_user(username: str, user: UserUpdate) -> dict:
+@router.patch("/{user_id}")
+async def update_user(user_id: str, user: UserUpdate) -> dict:
     async with aiosqlite.connect(setting.app.sql_db_path) as conn:
         user = user.model_dump(
             exclude_none=True,
@@ -113,11 +96,27 @@ async def update_user(username: str, user: UserUpdate) -> dict:
         cursor = await conn.execute("""UPDATE users
                                        SET username = COALESCE(?, username),
                                            role     = COALESCE(?, role)
-                                       where username = ?""",
+                                       where id = ?""",
 
-                                    (name, role, username)
+                                    (name, role, user_id)
                                     )
         if cursor.rowcount == 0:
             raise HTTPException(status_code=404, detail="User not found")
         await conn.commit()
-    return {"status": "success"}
+    return {"id": user_id, "username": name, "role": role}
+
+@router.delete("/users/{user_id}")
+async def delete_user(user_id: str) -> dict:
+    async with aiosqlite.connect(setting.app.sql_db_path) as conn:
+        cursor = await conn.execute("""DELETE
+                                       FROM users
+                                       WHERE id = ?""", (user_id,))
+        if cursor.rowcount == 0:
+            raise HTTPException(status_code=404, detail="User not found")
+        await conn.commit()
+        return {"status": "success"}
+
+
+# todo Добавить делет для ембедингов. Для етого ембедингам нужно добавить айди
+
+

@@ -1,68 +1,53 @@
 import asyncio
-import random
 import uuid
-from pathlib import Path
-from setting import Setting
+
 import aiosqlite
 import numpy as np
 import cv2
 
+from setting import Setting
+
 setting = Setting()
 
-
-USERS_COUNT = 20
-EMBEDDING_SIZE = 512
-
-ROLES = ["admin", "user", "guest"]
+USERS_COUNT = 100
+EMBEDDINGS_PER_USER = 5
 
 
-async def seed_db():
+async def generate_db():
     async with aiosqlite.connect(setting.app.sql_db_path) as con:
         await con.execute("PRAGMA foreign_keys = ON")
 
         for i in range(USERS_COUNT):
-
             user_id = str(uuid.uuid4())
             username = f"user_{i + 1}"
-            role = random.choice(ROLES)
+            role = "user"
 
             await con.execute("""
                 INSERT INTO users (id, username, role)
                 VALUES (?, ?, ?)
             """, (user_id, username, role))
 
-            for _ in range(random.randint(1, 5)):
-
-                # Генерация случайного эмбеддинга
-                embedding = np.random.randn(
-                    EMBEDDING_SIZE
-                ).astype(np.float32)
-
+            for _ in range(EMBEDDINGS_PER_USER):
+                embedding = np.random.rand(512).astype(np.float32)
                 embedding /= np.linalg.norm(embedding)
 
-                embedding_bytes = embedding.tobytes()
-
-                # Генерация случайного изображения
-                image = np.random.randint(
-                    0, 256,
-                    (112, 112, 3),
-                    dtype=np.uint8
-                )
-
-                _, encoded_image = cv2.imencode(".jpg", image)
-
-                image_bytes = encoded_image.tobytes()
+                image = np.zeros((112, 112, 3), dtype=np.uint8)
+                _, image_bytes = cv2.imencode(".jpg", image)
 
                 await con.execute("""
-                    INSERT INTO embeddings
-                    (username, image, embedding)
+                    INSERT INTO embeddings (id, image, embedding)
                     VALUES (?, ?, ?)
-                """, (username, image_bytes, embedding_bytes))
+                """, (
+                    user_id,
+                    image_bytes.tobytes(),
+                    embedding.tobytes()
+                ))
 
         await con.commit()
 
-        print(f"Successfully created {USERS_COUNT} users")
+    print(f"Created {USERS_COUNT} users")
+    print(f"Created {USERS_COUNT * EMBEDDINGS_PER_USER} embeddings")
 
 
 if __name__ == "__main__":
-    asyncio.run(seed_db())
+    asyncio.run(generate_db())

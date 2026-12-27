@@ -6,7 +6,7 @@ import aiosqlite
 setting = Setting()
 
 async def create_db():
-    async with aiosqlite.connect(setting.app.db) as con:
+    async with aiosqlite.connect(setting.app.sql_db_path) as con:
 
         await con.execute("CREATE TABLE IF NOT EXISTS users "
                     "(id TEXT NOT NULL,"

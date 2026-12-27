@@ -9,7 +9,7 @@ from fastapi import APIRouter, HTTPException, UploadFile
 import asyncio
 import aiosqlite
 from setting import Setting
-from models.user_adult import UserCreate, UserUpdate
+from models.user import UserCreate, UserUpdate
 
 setting = Setting()
 router = APIRouter(
@@ -21,7 +21,7 @@ router = APIRouter(
 
 @router.get("")
 async def get_user(limit: int = 5) -> list[dict]:
-    async with aiosqlite.connect(setting.app.db) as conn:
+    async with aiosqlite.connect(setting.app.sql_db_path) as conn:
         conn.row_factory = aiosqlite.Row
         users = await conn.execute("SELECT * FROM users LIMIT ?", (limit,))
         users = [dict(row)
@@ -31,7 +31,7 @@ async def get_user(limit: int = 5) -> list[dict]:
 
 @router.get("/{username}")
 async def get_user(username: str) -> dict:
-    async with aiosqlite.connect(setting.app.db) as conn:
+    async with aiosqlite.connect(setting.app.sql_db_path) as conn:
         conn.row_factory = aiosqlite.Row
 
         user = await conn.execute("SELECT * FROM users WHERE username = ?", (username,))
@@ -47,7 +47,7 @@ async def create_user(user: UserCreate) -> dict:
     username = user.model_dump().get("username")
     role = user.model_dump().get("role")
     user_id = str(uuid.uuid4())
-    async with aiosqlite.connect(setting.app.db) as conn:
+    async with aiosqlite.connect(setting.app.sql_db_path) as conn:
         try:
             await conn.execute("""
                                INSERT INTO users
@@ -75,7 +75,7 @@ async def add_user_image(user_name: str, images: list[UploadFile]) -> dict:
             raise HTTPException(status_code=400, detail=str(e))
         saves.append((user_name, embedding, img))
 
-    async with aiosqlite.connect(setting.app.db) as conn:
+    async with aiosqlite.connect(setting.app.sql_db_path) as conn:
         await conn.execute("""PRAGMA foreign_keys = ON""")
         await conn.executemany("""INSERT INTO embeddings (username, embedding, image)
                                   VALUES (?, ?, ?) """,
@@ -86,7 +86,7 @@ async def add_user_image(user_name: str, images: list[UploadFile]) -> dict:
 
 @router.delete("/users/{username}")
 async def delete_user(username: str) -> dict:
-    async with aiosqlite.connect(setting.app.db) as conn:
+    async with aiosqlite.connect(setting.app.sql_db_path) as conn:
         cursor = await conn.execute("""DELETE
                                        FROM users
                                        WHERE username = ?""", (username,))
@@ -103,7 +103,7 @@ async def delete_user(username: str) -> dict:
 
 @router.patch("/{username}")
 async def update_user(username: str, user: UserUpdate) -> dict:
-    async with aiosqlite.connect(setting.app.db) as conn:
+    async with aiosqlite.connect(setting.app.sql_db_path) as conn:
         user = user.model_dump(
             exclude_none=True,
             exclude_unset=True,

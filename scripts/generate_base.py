@@ -17,7 +17,7 @@ ROLES = ["admin", "user", "guest"]
 
 
 async def seed_db():
-    async with aiosqlite.connect(setting.app.db) as con:
+    async with aiosqlite.connect(setting.app.sql_db_path) as con:
         await con.execute("PRAGMA foreign_keys = ON")
 
         for i in range(USERS_COUNT):

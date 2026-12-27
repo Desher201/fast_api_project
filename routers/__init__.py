@@ -1,1 +1,1 @@
-from routers.user_adult import router as user_adult_router
+from routers.user import router as user_router

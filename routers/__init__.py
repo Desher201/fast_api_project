@@ -1,1 +1,1 @@
-from .users import user_router
+from routers.user import router as user_router

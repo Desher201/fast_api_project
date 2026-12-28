@@ -124,7 +124,7 @@ function connection(online) {
 async function api(path, method = "GET", body) {
   let response;
   try {
-    response = await fetch("/user" + path, {
+    response = await fetch("http://0.0.0.0:8000/user" + path, {
       method, cache: "no-store", signal: AbortSignal.timeout(15000),
       headers: body ? { "Content-Type": "application/json" } : {},
       body: JSON.stringify(body),

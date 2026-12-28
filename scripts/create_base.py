@@ -16,6 +16,7 @@ async def create_db():
 
         await con.execute(
             "CREATE TABLE IF NOT EXISTS embeddings ("
+            "embedding_id TEXT PRIMARY KEY,"
             "user_id TEXT NOT NULL ,"
             "image BLOB NOT NULL,"
             "embedding BLOB NOT NULL,"

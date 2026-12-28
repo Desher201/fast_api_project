@@ -1,16 +1,20 @@
 import asyncio
+import random
 import uuid
+from typing import get_args
 
 import aiosqlite
 import numpy as np
 import cv2
 
+from models.user import Role
 from setting import Setting
 
 setting = Setting()
 
 USERS_COUNT = 100
 EMBEDDINGS_PER_USER = 5
+ROLES = get_args(Role)
 
 
 async def generate_db():
@@ -20,7 +24,7 @@ async def generate_db():
         for i in range(USERS_COUNT):
             user_id = str(uuid.uuid4())
             username = f"user_{i + 1}"
-            role = "user"
+            role = random.choice(ROLES)
 
             await con.execute("""
                 INSERT INTO users (id, username, role)
@@ -33,11 +37,12 @@ async def generate_db():
 
                 image = np.zeros((112, 112, 3), dtype=np.uint8)
                 _, image_bytes = cv2.imencode(".jpg", image)
-
+                embedding_id = str(uuid.uuid4())
                 await con.execute("""
-                    INSERT INTO embeddings (user_id, image, embedding)
-                    VALUES (?, ?, ?)
+                    INSERT INTO embeddings (embedding_id,user_id, image, embedding)
+                    VALUES (?, ?, ?, ?)
                 """, (
+                    embedding_id,
                     user_id,
                     image_bytes.tobytes(),
                     embedding.tobytes()

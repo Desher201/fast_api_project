@@ -1,11 +1,16 @@
-import uuid
-from typing import Literal
+from typing import Annotated, Literal
+
 from pydantic import BaseModel, Field
+
+Role = Literal["Friend", "Enemy"]
+Username = Annotated[str, Field(min_length=4, max_length=20)]
 
 
 class UserCreate(BaseModel):
-    username: str | None = Field(min_length=4, max_length=20, default=None)
-    role: Literal["Enemy","Friend"]
-class UserUpdate(UserCreate):
-    username: str | None = None
-    role: Literal["Enemy","Friend"]
+    username: Username
+    role: Role
+
+
+class UserUpdate(BaseModel):
+    username: Username | None = None
+    role: Role | None = None

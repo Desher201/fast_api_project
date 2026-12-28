@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Користувачі · KMAN</title>
+  <link rel="icon" href="/assets/kman.svg">
+  <link rel="stylesheet" href="/assets/style.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/assets/kman.svg" width="34" height="34" alt="">KMAN</a>
+      <div id="connection" role="status">Підключення…</div>
+      <button id="theme" class="icon-button" aria-label="Змінити тему"></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="directory" hidden>
+      <div class="heading">
+        <h1>Користувачі <span id="count" hidden></span></h1>
+        <button class="primary" id="add"><i data-icon="plus"></i>Додати<span class="wide">&nbsp;користувача</span></button>
+      </div>
+      <div class="card">
+        <div class="toolbar">
+          <label class="search" hidden>
+            <i data-icon="search"></i>
+            <input id="query" type="search" aria-label="Пошук за іменем" placeholder="Пошук за іменем" autocomplete="off">
+          </label>
+          <label class="filter">
+            <i data-icon="filter"></i>
+            <select id="filter" aria-label="Фільтр за роллю">
+              <option value="">Усі ролі</option>
+              <option value="Friend">Друг</option>
+              <option value="Enemy">Ворог</option>
+            </select>
+            <i data-icon="down"></i>
+          </label>
+          <button class="icon-button border" id="refresh" title="Оновити список" aria-label="Оновити список"><i data-icon="refresh"></i></button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th id="name-heading" scope="col"><button id="sort">Ім’я користувача<i data-icon="sort"></i></button></th>
+              <th class="id-cell" scope="col">ID користувача</th>
+              <th scope="col">Роль</th>
+              <th scope="col" aria-label="Профіль"></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div id="empty" class="message" hidden>
+          <i data-icon="search"></i>
+          <h2>Нікого не знайдено</h2>
+          <button class="secondary" id="reset">Скинути фільтри</button>
+        </div>
+        <footer id="footer" hidden>
+          <span id="range" role="status"></span>
+          <nav id="pages" aria-label="Сторінки списку"></nav>
+        </footer>
+      </div>
+    </section>
+
+    <section id="profile" hidden>
+      <a class="back" id="back" href="/"><i data-icon="left"></i>Усі користувачі</a>
+      <div id="details" class="card" hidden>
+        <div class="identity">
+          <div id="avatar"></div>
+          <div>
+            <h1 id="profile-name"></h1>
+            <div id="profile-id"></div>
+          </div>
+          <div id="profile-role"></div>
+        </div>
+        <form id="edit-form" novalidate>
+          <h2>Редагування профілю</h2>
+          <div class="fields"></div>
+          <div class="actions">
+            <button type="button" id="remove" class="danger-link"><i data-icon="trash"></i>Видалити</button>
+            <button type="submit" class="primary" disabled>Зберегти зміни</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <div id="status" class="message" role="status">
+      <h2>Завантаження…</h2>
+      <p></p>
+      <button id="retry" class="secondary" hidden>Спробувати ще раз</button>
+    </div>
+    <noscript>Щоб працювати зі списком, увімкніть JavaScript у браузері.</noscript>
+  </main>
+
+  <template id="fields">
+    <label class="username">Ім’я користувача
+      <input name="username" required autocomplete="off" placeholder="Введіть ім’я" spellcheck="false">
+      <small>Від 4 до 20 символів</small>
+    </label>
+    <fieldset>
+      <legend>Роль</legend>
+      <div class="choices">
+        <label><input type="radio" name="role" value="Friend"><i data-icon="friend"></i>Друг</label>
+        <label><input type="radio" name="role" value="Enemy"><i data-icon="enemy"></i>Ворог</label>
+      </div>
+    </fieldset>
+    <p class="error" role="alert"></p>
+  </template>
+  <dialog id="create" aria-labelledby="create-title">
+    <form id="create-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="create-title">Новий користувач</h2>
+        <button type="button" class="icon-button close" aria-label="Закрити"><i data-icon="close"></i></button>
+      </div>
+      <div class="fields"></div>
+      <div class="actions">
+        <button type="button" class="secondary close">Скасувати</button>
+        <button type="submit" class="primary">Додати</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="warning">
+    <form id="delete-form">
+      <h2 id="confirm-title">Видалити користувача?</h2>
+      <p id="warning">Профіль <strong></strong> і всі пов’язані з ним зображення буде видалено. Цю дію неможливо скасувати.</p>
+      <p class="error" role="alert"></p>
+      <div class="actions">
+        <button type="button" class="secondary close" autofocus>Скасувати</button>
+        <button type="submit" class="danger">Видалити</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Користувачі</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="top">
+    <strong class="logo">KMAN</strong>
+    <nav>
+        <a href="main.html">Головна</a>
+        <a href="html/create_user.html">Створити користувача</a>
+        <a href="html/find_users.html">Пошук</a>
+        <a href="html/upload_image.html">Завантажити фото</a>
+    </nav>
+</header>
+
+<hr>
+<main>
+    <section>
+        <h1>Користувачі</h1>
+        <p>Загальна кількість користувачів — <span>3</span></p>
+        <a href="html/create_user.html">Додати користувача</a>
+    </section>
+    <hr>
+    <section>
+        <table id="users">
+            <caption>Список користувачів</caption>
+            <thead>
+            <tr>
+                <th>№</th>
+                <th>Ім’я</th>
+                <th>ID</th>
+                <th>Роль</th>
+                <th>Дії</th>
+            </tr>
+            </thead>
+            <tbody id="users_body">
+            <tr id="user_1" class="user">
+                <td>1</td>
+                <td class="user_name">Alex</td>
+                <td class="user_id">user_1</td>
+                <td class="role friend">Друг</td>
+                <td>
+                    <a href="html/profile.html" class="show_user">Переглянути</a>
+                </td>
+            </tr>
+
+            <tr id="user_2" class="user">
+                <td>2</td>
+                <td class="user_name">Maks</td>
+                <td class="user_id">user_2</td>
+                <td class="role enemy">Ворог</td>
+                <td>
+                    <a href="html/profile.html" class="show_user">Переглянути</a>
+                </td>
+            </tr>
+
+            <tr id="user_3" class="user">
+                <td>3</td>
+                <td class="user_name">Denis</td>
+                <td class="user_id">user_3</td>
+                <td class="role friend">Друг</td>
+                <td>
+                    <a href="html/profile.html" class="show_user">Переглянути</a>
+                </td>
+            </tr>
+            </tbody>
+
+            <tfoot>
+            <tr>
+                <td colspan="5">Усього користувачів -
+                    <span id="user_count">3</span></td>
+            </tr>
+            </tfoot>
+
+
+        </table>
+    </section>
+    <aside>
+        <details>
+            <summary> Статистика користувачів</summary>
+            <table id="users_stat">
+                <thead>
+                <tr>
+                    <th class="stat_role">Роль</th>
+                    <th>Кількість</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr class="stat">
+                    <td class="stat_role friend">Друг</td>
+                    <td class="role_count">2</td>
+                </tr>
+
+                <tr class="stat">
+                    <td class="stat_role enemy">Ворог</td>
+                    <td class="role_count">1</td>
+                </tr>
+
+                <tr class="stat">
+                    <td >Усього</td>
+                    <td class="role_count">3</td>
+                </tr>
+
+                </tbody>
+
+            </table>
+            <hr>
+
+        </details>
+    </aside>
+</main>
+<footer>
+    <a href="http://127.0.0.1:8060/docs">Документація API</a>
+    <br>
+    <a href="#top">Вгору</a>
+    <p>© 2026 KMAN</p>
+</footer>
+</body>
+</html>

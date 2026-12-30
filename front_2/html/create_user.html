@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Створити користувача</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+<header id="top">
+    <strong class="logo">KMAN</strong>
+    <nav>
+        <a href="../main.html">Головна</a>
+        <a href="create_user.html">Створити користувача</a>
+        <a href="find_users.html">Пошук</a>
+        <a href="upload_image.html">Завантажити фото</a>
+    </nav>
+</header>
+<main>
+    <form id="user_form">
+        <fieldset>
+            <legend><h1>Особиста інформація</h1></legend>
+            <label for="username" class="username_label">Ім'я користувача</label>
+            <br>
+            <input id="username" name="username" type="text" maxlength="20" minlength="4" required
+                   placeholder="Введіть Ім'я користувача">
+            <p class="under_input">Від 4 до 20 символів</p>
+
+            <label class="role_label">
+                Роль користувача
+                <br>
+                <input type="radio" name="role" value="Friend" required>
+                Друг
+            </label>
+            <br>
+            <label class="role_label">
+                <input type="radio" name="role" value="Enemy">
+                Ворог
+            </label>
+            <br>
+
+            <button type="submit" class="submit_button">Відправити</button>
+            <button type="reset" class="reset_button">Скинути</button>
+        </fieldset>
+    </form>
+</main>
+<footer>
+    <a href="/docs">Документація API</a>
+    <br>
+    <a href="#top">Вгору</a>
+    <p>© 2026 KMAN</p>
+</footer>
+</body>
+</html>

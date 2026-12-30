@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Завантажити зображення</title>
+</head>
+<body>
+<header id="top">
+    <strong class="logo">KMAN</strong>
+    <nav>
+        <a href="../main.html">Головна</a>
+        <a href="create_user.html">Створити користувача</a>
+        <a href="find_users.html">Пошук</a>
+        <a href="upload_image.html">Завантажити фото</a>
+    </nav>
+</header>
+<main>
+    <form id="img_form" enctype="multipart/form-data" method="post">
+        <fieldset>
+            <legend><h1>Завантаження зображень</h1></legend>
+            <label>
+                Виберіть зображення
+                <br>
+                <input name="images" type="file" accept=".jpg,.jpeg,.png" multiple required>
+                <br>
+                Дозволені формати — JPG, JPEG, PNG
+                <br>
+            </label>
+            <button type="submit">Завантажити</button>
+        </fieldset>
+    </form>
+</main>
+<footer>
+    <a href="http://127.0.0.1:8060/docs">Документація API</a>
+    <br>
+    <a href="#top">Вгору</a>
+    <p>© 2026 KMAN</p>
+</footer>
+</body>
+</html>

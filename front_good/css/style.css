@@ -1,0 +1,252 @@
+:root {
+    --main-bg: #0a1017;
+    --card-bg: #0E151E;
+    --hover-card-bf: #1c2b38;
+    --text-color: #f1f5f9;
+    --second-text-color: #94a3b8;
+    --border-color: #293846;
+    --accent-color: #69efc8;
+    --hover-color: #4DD6AE;
+    --friend-color: #20b994;
+    --enemy-color: #ff8585;
+    --table-color: #131C26;
+    --thead-color: #192330;
+    --font-size: 16px;
+}
+
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+h1 {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 2;
+}
+
+body {
+    color: var(--text-color);
+    font-family: "Segoe UI", "Arial", "sans-serif";
+    font-size: var(--font-size);
+    min-height: 100vh;
+    min-width: 50vw;
+    max-width: 800px;
+    margin: 0 auto;
+
+    background: radial-gradient(
+            circle at 80% 0%,
+            rgba(105, 239, 200, 0.15),
+            transparent 50%
+    ),
+    #0a1017;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    padding: 0 calc(50vw - 50%);
+    margin-top: 0;
+    margin-left: calc(50% - 50vw);
+    width: 100vw;
+    height: 6vh;
+    background-color: var(--card-bg);
+    border: 2px solid var(--border-color);
+    margin-bottom: 48px;
+
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+header nav {
+    margin-left: auto;
+}
+
+header nav a {
+    transition: color 0.2s ease;
+    font-weight: 500;
+    padding: 24px;
+    display: inline-block;
+    color: var(--second-text-color);
+    cursor: pointer;
+}
+
+.checked {
+    color: var(--accent-color);
+    text-decoration: underline;
+    text-decoration-color: var(--accent-color);
+    text-decoration-thickness: 2px;
+    text-underline-offset: calc((5vh - var(--font-size)) / 2 - 4px);
+}
+
+header nav a:hover {
+    color: var(--accent-color);
+}
+
+section span {
+    color: var(--second-text-color)
+}
+
+.user_count {
+    font-weight: 700;
+}
+
+.users-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.add_user {
+    font-size: 20px;
+    font-weight: bold;
+
+    margin-left: auto;
+    background-color: var(--accent-color);
+    padding: 13px 20px;
+    border: none;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+
+    translate: 0 -32px;
+    transition: color 0.2s ease;
+}
+
+.add_user:hover {
+    background-color: var(--hover-color)
+}
+
+.add_user:active {
+    transform: scale(0.97);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table_section {
+    margin-top: 48px;
+}
+
+#users_table_caption {
+    padding: 10px 20px;
+    font-size: 32px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#users_table_caption svg {
+    color: var(--accent-color);
+    padding: 4px;
+    stroke-width: 3px;
+    width: 32px;
+    height: 32px;
+}
+
+.table_container {
+    border-radius: 20px;
+    background-color: var(--table-color);
+    border: 1px solid var(--border-color);
+}
+
+.table_container th,
+.table_container td {
+    text-align: left;
+    padding: 12px 16px;
+}
+
+.table_container {
+    color: var(--second-text-color);
+}
+
+.user_name {
+    color: var(--text-color);
+    font-weight: bold;
+}
+
+.table_container thead {
+    background-color: var(--thead-color);
+    color: var(--second-text-color);
+}
+
+.role.friend {
+    color: var(--friend-color);
+    font-weight: bold;
+}
+.table_container tr{
+    border-bottom: 1px solid var(--border-color);
+}
+.table_container tbody tr:last-child {
+    border-bottom: none;
+}
+
+
+.role.friend::before {
+    content: " ";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--friend-color);
+    box-shadow: 0 0 0 4px rgba(32, 185, 148, 0.15);
+    margin-right: 10px;
+    vertical-align: center;
+}
+
+.role.enemy {
+    color: var(--enemy-color);
+    font-weight: bold;
+}
+
+.role.enemy::before {
+    content: " ";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--enemy-color);
+    box-shadow: 0 0 0 4px rgba(255, 133, 133, 0.15);
+    margin-right: 10px;
+    vertical-align: center;
+}
+
+.show_user{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background-color: var(--accent-color);
+    padding: 5px 10px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+}
+.show_user svg{
+    vertical-align: center;
+    width: 16px;
+    height: 16px;
+}
+.show_user:active{
+    transform: scale(0.97);
+}
+.show_user:hover{
+    cursor: pointer;
+   background-color: var(--hover-color) ;
+}
+
+

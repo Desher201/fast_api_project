@@ -23,7 +23,6 @@ async def list_users(limit: int = 5, username: str | None = None) -> list[dict]:
     async with aiosqlite.connect(setting.app.sql_db_path) as conn:
         conn.row_factory = aiosqlite.Row
         if username:
-            # SQLite's built-in lower() only handles ASCII. Match literal substrings.
             await conn.create_function("casefold", 1, str.casefold)
             users = await conn.execute(
                 "SELECT * FROM users WHERE instr(casefold(username), ?) > 0 LIMIT ?",

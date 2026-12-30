@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Особистий кабінет</title>
+
+</head>
+<body>
+<header id="top">
+    <strong class="logo">KMAN</strong>
+    <nav>
+        <a href="../main.html">Головна</a>
+        <a href="create_user.html">Створити користувача</a>
+        <a href="find_users.html">Пошук</a>
+        <a href="upload_image.html">Завантажити фото</a>
+    </nav>
+</header>
+<main>
+    <form class="cabinet_form">
+        <fieldset>
+            <legend><h1>Особистий кабінет</h1></legend>
+            <label>
+                Ім'я користувача
+                <br>
+                <input type="text" name="username" value="username"
+                maxlength="20" minlength="4">
+                <br>
+            </label>
+            <label>
+                Роль
+                <br>
+                <input type="radio" name="role" value="Friend" checked>
+                Друг
+                <br>
+            </label>
+            <label>
+                <input type="radio" name="role" value="Enemy" >
+                Ворог
+                <br>
+            </label>
+            <button type="submit">Зберегти зміни</button>
+        </fieldset>
+    </form>
+
+</main>
+
+</body>
+</html>

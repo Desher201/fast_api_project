@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Користувачі</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+<body>
+<header>
+    <a class=logo>KMAN</a>
+    <nav>
+        <a class="checked">Головна</a>
+        <a>Створити користувача</a>
+        <a>Пошук</a>
+        <a>Завантажити фото</a>
+    </nav>
+</header>
+<main>
+    <section>
+        <h1>
+            Користувачі
+        </h1>
+        <div class="users-info">
+        <span>
+            Загальна кількість користувачів -
+            <span class="user_count">3</span>
+        </span>
+
+            <button class="add_user"><i data-lucide="user-round-plus"></i> Додати користувача</button>
+        </div>
+    </section>
+
+    <div class="table_container">
+        <table id="users_table">
+            <caption id="users_table_caption"><i data-lucide="users"></i> Список користувачів</caption>
+            <thead>
+            <tr>
+                <th>№</th>
+                <th>Ім’я</th>
+                <th>ID</th>
+                <th>Роль</th>
+                <th>Дії</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td class="user_number">1</td>
+                <td class="user_name">Alex</td>
+                <td class="user_id">user_1</td>
+                <td class="role friend">Друг</td>
+                <td class="user_button">
+                    <button class="show_user">Переглянути<i data-lucide="move-up-right"></i> </button>
+                </td>
+            </tr>
+            <tr>
+                <td class="user_number">2</td>
+                <td class="user_name">Maks</td>
+                <td class="user_id">user_2</td>
+                <td class="role enemy">Ворог</td>
+                <td class="user_button">
+                    <button class="show_user">Переглянути<i data-lucide="move-up-right"></i></button>
+                </td>
+            </tr>
+            </tbody>
+
+        </table>
+    </div>
+    <section class="table_section">
+    </section>
+</main>
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

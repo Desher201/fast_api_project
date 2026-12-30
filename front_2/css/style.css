@@ -1,0 +1,192 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    background-color: #0f172a;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #f1f5f9;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+header {
+    text-align: center;
+    background-color: #1e293b;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+
+nav a {
+    color: #60a5fa;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+footer {
+    text-align: left;
+    color: #94a3b8;
+}
+
+footer a {
+    color: #94a3b8;
+    text-decoration: none;
+}
+
+footer a:hover {
+    color: #60a5fa
+}
+
+#users {
+    background-color: #1e293b;
+}
+
+#users thead {
+    background-color: #1d4ed8;
+}
+
+#users tr:nth-child(even) {
+    background-color: #2f384b;
+}
+
+#users tbody tr:hover {
+    background-color: #03195a;
+}
+
+.user_name {
+    font-weight: 700;
+}
+
+.user_id {
+    color: #a1aec2;
+}
+
+.role {
+    font-weight: 500;
+}
+
+#users tr td:last-child {
+    text-align: center;
+}
+
+#users caption {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+#users tfoot {
+    background-color: #1e2537;
+}
+
+#user_count {
+    color: #ff00e0;
+}
+
+
+.role.friend {
+    color: #4ade80;
+}
+
+.role.enemy {
+    color: #f87171;
+}
+
+.role.friend::before {
+    content: "● ";
+    color: #4ade80;
+}
+
+.role.enemy::before {
+    content: "● ";
+    color: #f87171;
+}
+
+details summary {
+    font-weight: bold;
+    font-size: 24px;
+}
+
+details summary:hover {
+    color: #60a5fa
+}
+
+details[open] summary {
+    color: #0070ff
+}
+
+#users_stat thead {
+    background-color: #1d4ed8;
+}
+
+.stat_role {
+    font-weight: bold;
+}
+
+.stat_role:before {
+    color: #2f384b;
+}
+
+.stat_role.enemy {
+    color: #f87171;
+}
+
+.stat_role.enemy::before {
+    content: "● ";
+    color: #f87171;
+}
+
+.stat_role.friend {
+    color: #4ade80;
+}
+
+.stat_role.friend::before {
+    content: "● ";
+    color: #4ade80;
+}
+
+.role_count {
+    font-weight: bolder;
+    padding-left: 16px;
+}
+
+#username::placeholder {
+    color: #1e2537;
+}
+
+input:invalid {
+    color: red;
+}
+
+input:valid {
+    color: green;
+}
+.under_input{
+    color: #3aa0ff;
+    font-size: 16px;
+}
+
+

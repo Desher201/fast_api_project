@@ -9,7 +9,7 @@
 
 </head>
 <body>
-<header>
+<header id="top">
     <a class=logo>KMAN</a>
     <nav>
         <a class="checked">Головна</a>
@@ -29,7 +29,7 @@
             <span class="user_count">3</span>
         </span>
 
-            <button class="add_user"><i data-lucide="user-round-plus"></i> Додати користувача</button>
+            <a class="add_user"><i data-lucide="user-round-plus"></i> Додати користувача</a>
         </div>
     </section>
 
@@ -52,7 +52,7 @@
                 <td class="user_id">user_1</td>
                 <td class="role friend">Друг</td>
                 <td class="user_button">
-                    <button class="show_user">Переглянути<i data-lucide="move-up-right"></i> </button>
+                    <a class="show_user">Переглянути<i data-lucide="move-up-right"></i> </a>
                 </td>
             </tr>
             <tr>
@@ -61,16 +61,66 @@
                 <td class="user_id">user_2</td>
                 <td class="role enemy">Ворог</td>
                 <td class="user_button">
-                    <button class="show_user">Переглянути<i data-lucide="move-up-right"></i></button>
+                    <a class="show_user">Переглянути<i data-lucide="move-up-right"></i></a>
                 </td>
             </tr>
             </tbody>
+            <tfoot>
+            <tr>
+                <td>
+                    Усього користувачів - <span class="user_count">3</span>
+                </td>
+            </tr>
+            </tfoot>
 
         </table>
     </div>
     <section class="table_section">
     </section>
+    <section>
+        <details class="table_container" id="stat_table">
+
+            <summary><i data-lucide="chart-no-axes-column"></i> Статистика користувачів
+            </summary>
+                <table>
+                    <thead>
+                    <tr>
+                        <td>
+                            <span>Роль</span>
+                            <span>Кількість</span>
+                        </td>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>
+                            <span class="role friend">Друг</span>
+                            <span class="user_count">1</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span class="role enemy">Ворог</span>
+                            <span class="user_count">1</span>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <span>Усього</span>
+                            <span class="user_count">2</span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+        </details>
+    </section>
 </main>
+<footer>
+    <div>
+        <span>© 2026 KMAN</span>
+        <a href="#top">Вгору<i data-lucide="move-up"></i></a>
+    </div>
+</footer>
 <script>
     lucide.createIcons();
 </script>

@@ -35,7 +35,7 @@ body {
     font-family: "Segoe UI", "Arial", "sans-serif";
     font-size: var(--font-size);
     min-height: 100vh;
-    min-width: 50vw;
+    min-width: 40vw;
     max-width: 800px;
     margin: 0 auto;
 
@@ -109,6 +109,7 @@ section span {
 .add_user {
     font-size: 20px;
     font-weight: bold;
+    color: black;
 
     margin-left: auto;
     background-color: var(--accent-color);
@@ -122,7 +123,7 @@ section span {
     cursor: pointer;
 
     translate: 0 -32px;
-    transition: color 0.2s ease;
+    transition: 0.15s ease;
 }
 
 .add_user:hover {
@@ -188,11 +189,9 @@ table {
     color: var(--friend-color);
     font-weight: bold;
 }
-.table_container tr{
+
+.table_container tr {
     border-bottom: 1px solid var(--border-color);
-}
-.table_container tbody tr:last-child {
-    border-bottom: none;
 }
 
 
@@ -225,28 +224,103 @@ table {
     vertical-align: center;
 }
 
-.show_user{
+.show_user {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
     gap: 6px;
-    background-color: var(--accent-color);
-    padding: 5px 10px;
-    border-radius: 10px;
-    border: none;
+
+    background-color: #163D38;
+    color: #6EE7B7;
+    border: 1px solid #24594F;
+    border-radius: 8px;
+    padding: 6px 12px;
+
     font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s ease;
 }
-.show_user svg{
-    vertical-align: center;
-    width: 16px;
-    height: 16px;
+
+.show_user:hover {
+    background-color: #20544A;
 }
-.show_user:active{
+
+.show_user:active {
+    background-color: #12332F;
     transform: scale(0.97);
 }
-.show_user:hover{
-    cursor: pointer;
-   background-color: var(--hover-color) ;
+
+.table_container tbody tr:hover {
+    background-color: #20544A;
 }
 
+.table_container tfoot tr {
+    border-bottom: none;
+}
 
+footer {
+    color: var(--second-text-color)
+}
+
+.footer_container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 6px
+}
+
+footer a {
+    text-decoration: none;
+    margin-left: auto;
+    color: var(--second-text-color)
+}
+
+footer a:hover {
+    color: var(--accent-color)
+}
+#stat_table summary {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    cursor: pointer;
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 24px;
+}
+#stat_table[open] summary{
+    border-bottom: 1px solid var(--border-color);
+
+}
+
+#stat_table table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+}
+
+#stat_table table {
+    width: 100%;
+}
+
+#stat_table tbody tr:last-child {
+    border: none;
+}
+
+#stat_table summary::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+
+    border-right: 2px solid #94A3B8;
+    border-bottom: 2px solid #94A3B8;
+
+    margin-left: auto;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+}
+#stat_table tbody tr:last-child:hover{
+
+}
+#stat_table[open] summary::after{
+    transform: rotate(225deg);
+}
